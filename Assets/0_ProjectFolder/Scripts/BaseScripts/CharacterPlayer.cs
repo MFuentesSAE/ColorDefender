@@ -52,11 +52,14 @@ public class CharacterPlayer : Character
         //Projectile projectile = Instantiate(gameManager.projectilePrefab, shootTransform.position,shootTransform.rotation);
         GameObjectPool projPool = PoolManager.instance.poolProjectile;
         GameObject projGO = projPool.GetGameObjectFromPool(shootTransform.position, shootTransform.rotation);
-
         Projectile projectile = projGO.GetComponent<Projectile>();
 
-        //Dispar el proyectil
-        projectile?.Shoot(shootForce, projectileColor);
+		GameObjectPool muzzlePool = PoolManager.instance.poolMuzzleFlash;
+		GameObject muzzleFlash = muzzlePool.GetGameObjectFromPool(shootTransform.position, shootTransform.rotation);
+
+
+		//Dispar el proyectil
+		projectile?.Shoot(shootForce, projectileColor);
 
 
 		animator?.SetTrigger(SHOOT);

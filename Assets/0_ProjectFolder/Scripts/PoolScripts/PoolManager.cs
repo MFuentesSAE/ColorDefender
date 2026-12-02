@@ -3,7 +3,7 @@ using UnityEngine;
 public class PoolManager : MonoBehaviour
 {
     public static PoolManager instance;
-    public GameObjectPool poolProjectile;
+    public GameObjectPool poolProjectile, poolMuzzleFlash;
 
     private void Awake()
     {
