@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CharacterPlayer : Character
 {
-    [SerializeField] private Transform shootTransform;
+    [SerializeField] private Transform shootTransform, muzzleTransform;
 
     [SerializeField] private float shootForce = 5;
 
@@ -55,8 +55,12 @@ public class CharacterPlayer : Character
         Projectile projectile = projGO.GetComponent<Projectile>();
 
 		GameObjectPool muzzlePool = PoolManager.instance.poolMuzzleFlash;
-		GameObject muzzleFlash = muzzlePool.GetGameObjectFromPool(shootTransform.position, shootTransform.rotation);
+		GameObject muzzleFlash = muzzlePool.GetGameObjectFromPool(muzzleTransform.position, shootTransform.rotation);
+        MuzzleFlash muzzleComponent = muzzleFlash.GetComponent<MuzzleFlash>();
 
+		Color color = gameManager.GetColor(projectileColor);
+
+        muzzleComponent?.SetPartcileColor(color);
 
 		//Dispar el proyectil
 		projectile?.Shoot(shootForce, projectileColor);

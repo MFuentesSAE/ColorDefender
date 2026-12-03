@@ -30,6 +30,10 @@ public class GameObjectPool : MonoBehaviour
 
         //Añadir el objeto al pool/lista
         pool.Add(newGameobject);
+
+        IPooled pooled = GetInterface(newGameobject);
+        pooled?.OnInstantiate();
+
         newGameobject.SetActive(false);
         return newGameobject;
 
@@ -46,7 +50,10 @@ public class GameObjectPool : MonoBehaviour
             target = InstancePoolObject();
         }
 
-        target.SetActive(true);
+		IPooled pooled = GetInterface(target);
+		pooled?.OnGetFromPool();
+
+		target.SetActive(true);
         return target;
     }
 
@@ -60,7 +67,11 @@ public class GameObjectPool : MonoBehaviour
     }
 
 
-
+	private IPooled GetInterface(GameObject poolObject)
+    {
+		IPooled pooled = poolObject.GetComponent<IPooled>();
+        return pooled;
+	}
 
 
 

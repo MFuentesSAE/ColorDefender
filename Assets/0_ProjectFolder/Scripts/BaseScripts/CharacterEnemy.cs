@@ -28,13 +28,16 @@ public class CharacterEnemy : Character
         gameManager.onGameOverEvent -= StopMovement;
     }
 
-    public void Kill(EColorType attackerColor)
+    public bool Kill(EColorType attackerColor)
     {
         if (colorType == attackerColor)
         {
             base.Kill();
             gameManager.AddScore();
+            return true;
         }
+
+        return false;
     }
 
     private void SetRandomColor()
