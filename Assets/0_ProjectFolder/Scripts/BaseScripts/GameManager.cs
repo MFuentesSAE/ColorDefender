@@ -10,8 +10,9 @@ public class GameManager : MonoBehaviour
 {
     public CharacterPlayer player;
     public Color red, blue;
-    public Projectile projectilePrefab;
-    public CharacterEnemy enemyPrefab;
+
+    [SerializeField]
+    private GameObjectPool enemyPool;
     public List<Transform> enemySpawnPoints;
 
     [SerializeField] 
@@ -57,8 +58,10 @@ public class GameManager : MonoBehaviour
         RefillSpawnPointList();
         enemySpawnTime = enemySpawnSecondsRange.y;
         currentMovementTime = enemyMovementTimeRange.y;
-        textScore.text = SCORE_PREFIX + score.ToString();  
-    }
+        textScore.text = SCORE_PREFIX + score.ToString();
+        enemyPool = PoolManager.instance.poolEnemy;
+
+	}
     
     private void Update()
     {
@@ -121,8 +124,16 @@ public class GameManager : MonoBehaviour
         Transform spawnPoint = availableSpawnPoints[randomIndex];
         availableSpawnPoints.Remove(spawnPoint);
 
-        CharacterEnemy enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
-        enemy.Move(currentMovementTime);
+
+        GameObject enemyObject = enemyPool.GetGameObjectFromPool(spawnPoint.position, spawnPoint.rotation);
+        CharacterEnemy enemy = enemyObject.GetComponent<CharacterEnemy>();//Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+
+		if (enemy == null)
+		{
+            return;
+		}
+
+		enemy.Move(currentMovementTime);
         spawnedEnemies++;
         DecrementSpawnRate();
     }

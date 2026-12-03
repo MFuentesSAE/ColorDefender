@@ -525,6 +525,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameObjectPool
   gameObjectToPool: {fileID: 8078720523478869859, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
   poolDefaultSize: 10
+--- !u!1 &202847851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 202847852}
+  - component: {fileID: 202847853}
+  m_Layer: 0
+  m_Name: Pool_Enemies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &202847852
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202847851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2129599466}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &202847853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202847851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 031f85b35819b93499397fd3155518ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameObjectPool
+  gameObjectToPool: {fileID: 8194327612456186153, guid: 0bed1fe3302017847892ae8926719121, type: 3}
+  poolDefaultSize: 10
 --- !u!1 &212260075
 GameObject:
   m_ObjectHideFlags: 0
@@ -6622,8 +6668,7 @@ MonoBehaviour:
   player: {fileID: 53450433}
   red: {r: 1, g: 0, b: 0, a: 1}
   blue: {r: 0, g: 0.2532153, b: 1, a: 1}
-  projectilePrefab: {fileID: 2729942465294028092, guid: f1fd9bf2dc48e2e4087d784738c5b5bc, type: 3}
-  enemyPrefab: {fileID: 5048040944659899253, guid: 0bed1fe3302017847892ae8926719121, type: 3}
+  enemyPool: {fileID: 0}
   enemySpawnPoints:
   - {fileID: 6569758917988459030}
   - {fileID: 1527290458}
@@ -7101,6 +7146,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 202847852}
   - {fileID: 332292941}
   - {fileID: 178592769}
   - {fileID: 166821574}
@@ -7119,6 +7165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b76dc8eaa8170c8458d0c1337927e82d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoolManager
+  poolEnemy: {fileID: 202847853}
   poolProjectile: {fileID: 332292942}
   poolMuzzleFlash: {fileID: 178592770}
   poolShockwave: {fileID: 166821575}

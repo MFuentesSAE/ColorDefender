@@ -2,7 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 using Random = UnityEngine.Random;
 
-public class CharacterEnemy : Character
+public class CharacterEnemy : Character, IPooled
 {
     public EColorType colorType;
     public GameObject explosionFX;
@@ -11,22 +11,6 @@ public class CharacterEnemy : Character
     private const string MOVE = "Move";
     private const string FRESNEL = "_FresnelColor";
 
-    private void OnEnable()
-    {
-        if (gameManager == null)
-        {
-            gameManager = GameManager.instance; 
-        }
-        
-        gameManager.onGameOverEvent += StopMovement;
-		explosionFX?.SetActive(false);
-		meshRenderer.enabled = true;
-	}
-
-    private void OnDisable()
-    {
-        gameManager.onGameOverEvent -= StopMovement;
-    }
 
     public bool Kill(EColorType attackerColor)
     {
@@ -84,4 +68,25 @@ public class CharacterEnemy : Character
             Attack();
         }
     }
+
+	void IPooled.OnInstantiate()
+	{
+		if (gameManager == null)
+		{
+			gameManager = GameManager.instance;
+		}
+	}
+
+	void IPooled.OnGetFromPool()
+	{
+
+		gameManager.onGameOverEvent += StopMovement;
+		explosionFX?.SetActive(false);
+		meshRenderer.enabled = true;
+	}
+
+	void IPooled.OnReturnToPool()
+	{
+		gameManager.onGameOverEvent -= StopMovement;
+	}
 }
