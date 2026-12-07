@@ -10,7 +10,6 @@ public class CharacterPlayer : Character
     private Transform lastRotationTarget;
 
     private const string SHOOT = "Shoot";
-    private const string DIE = "Die";
 
     [SerializeField] 
     private float fireRate = 0.25f;
@@ -73,7 +72,6 @@ public class CharacterPlayer : Character
     protected override void DeathBehavior()
     {
         blockInput = true;
-        animator?.SetTrigger(DIE);
         gameManager?.EndGame();
     }
 }

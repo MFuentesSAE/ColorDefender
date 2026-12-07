@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic; //librería para usar las Listas
 using System.Linq;// Filtros de búsqueda para lista.
 
@@ -32,7 +33,7 @@ public class GameObjectPool : MonoBehaviour
         pool.Add(newGameobject);
 
         IPooled pooled = GetInterface(newGameobject);
-        pooled?.OnInstantiate();
+        pooled?.OnInstantiate(this);
 
         newGameobject.SetActive(false);
         return newGameobject;
@@ -64,6 +65,12 @@ public class GameObjectPool : MonoBehaviour
         target.transform.position = postion;
         target.transform.rotation = rotation;
         return target;
+    }
+
+    public void ReturnObjectToPool(GameObject gameObject, Action callback = null)
+    {
+        gameObject.SetActive(true);
+        callback?.Invoke();
     }
 
 

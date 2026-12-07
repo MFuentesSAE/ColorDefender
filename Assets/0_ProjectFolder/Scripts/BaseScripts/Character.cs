@@ -11,10 +11,14 @@ public class Character : MonoBehaviour
     
     [SerializeField]
     protected Renderer meshRenderer;
+    
+    [SerializeField] 
+    protected Collider hitbox;
 
     protected Tween rotTween;
     protected float tweenTime = 0.2f;
     protected const string IDLE = "Idle";
+    protected const string DIE = "Die";
     protected GameManager gameManager;
 
     protected virtual void Start()
@@ -37,6 +41,7 @@ public class Character : MonoBehaviour
 
     protected virtual void DeathBehavior()
     {
-        
+        hitbox.enabled = false;
+        animator?.SetTrigger(DIE);
     }
 }

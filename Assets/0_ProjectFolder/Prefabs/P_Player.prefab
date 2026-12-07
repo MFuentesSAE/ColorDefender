@@ -1435,7 +1435,7 @@ Transform:
   m_GameObject: {fileID: 3799422831360903886}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 1.8000001}
+  m_LocalPosition: {x: 0.245, y: 1.5, z: 1.8000001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1771,6 +1771,37 @@ SkinnedMeshRenderer:
     m_Center: {x: 53.24073, y: -15.325765, z: 0.17397118}
     m_Extent: {x: 69.29029, y: 36.12146, z: 51.77101}
   m_DirtyAABB: 0
+--- !u!1 &4609992398077588714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9216190938701207196}
+  m_Layer: 3
+  m_Name: muzzlePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9216190938701207196
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4609992398077588714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.245, y: 1.6, z: 1.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2011840776643625422}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4734183925314604042
 GameObject:
   m_ObjectHideFlags: 0
@@ -2183,6 +2214,7 @@ Transform:
   - {fileID: 3644080384595109438}
   - {fileID: 6922475413116472580}
   - {fileID: 7624842847433770043}
+  - {fileID: 9216190938701207196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!95 &7170935631414840095
@@ -2222,7 +2254,9 @@ MonoBehaviour:
   hp: {fileID: 898041473086654642}
   animator: {fileID: 7170935631414840095}
   meshRenderer: {fileID: 3998443421757258550}
+  hitbox: {fileID: 8487338765927480936}
   shootTransform: {fileID: 7624842847433770043}
+  muzzleTransform: {fileID: 9216190938701207196}
   shootForce: 5
   fireRate: 0.25
 --- !u!136 &8487338765927480936

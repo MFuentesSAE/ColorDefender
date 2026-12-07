@@ -6,11 +6,17 @@ public class CharacterEnemy : Character, IPooled
 {
     public EColorType colorType;
     public GameObject explosionFX;
-    private Tweener moveTween;
-    
-    private const string MOVE = "Move";
-    private const string FRESNEL = "_FresnelColor";
 
+    private GameObjectPool impactPool;
+    private Tweener moveTween, vanishTween;
+    private Vector3 attackPoint;
+    private float vanishTime = 0.5f, vanishDelay = 1f;
+
+    private const string MOVE = "Move";
+    private const string MOVE_TIME = "MoveTime";
+    private const string ATTACK = "Attack";
+    private const string FRESNEL = "_FresnelColor";
+    private const string ALPHA = "_Alpha";
 
     public bool Kill(EColorType attackerColor)
     {
@@ -30,31 +36,31 @@ public class CharacterEnemy : Character, IPooled
         colorType = randomColor;
         Color color = gameManager.GetColor(colorType);
         meshRenderer.material?.SetColor(FRESNEL, color);
-        
     }
 
-    private void Attack()
+    public void Attack()
     {
-        explosionFX?.SetActive(true);
-        meshRenderer.enabled = false;
+        impactPool?.GetGameObjectFromPool(attackPoint, Quaternion.identity);
         gameManager.player.Kill();
     }
 
-    private void StopMovement()
+    private void StopMovement(string animTrigger = IDLE)
     {
         moveTween?.Kill();
-        animator?.SetTrigger(IDLE);
+        animator?.SetTrigger(animTrigger);
     }
 
     protected override void DeathBehavior()
     {
-        gameObject.SetActive(false);
+        StopMovement(DIE);
+        Vanish();
     }
 
     public void Move(float moveTime)
     {
         SetRandomColor();
-        animator?.SetTrigger(MOVE); 
+        animator?.SetTrigger(MOVE);
+        animator?.SetFloat(MOVE_TIME, moveTime);
         moveTween?.Kill();
         moveTween = transform.DOMove(gameManager.player.transform.position, moveTime);
     }
@@ -63,30 +69,42 @@ public class CharacterEnemy : Character, IPooled
     {
         CharacterPlayer characterPlayer = other.gameObject.GetComponent<CharacterPlayer>();
 
+        attackPoint = other.ClosestPoint(transform.position);
         if (characterPlayer != null)
         {
-            Attack();
+            animator?.SetTrigger(ATTACK);
         }
     }
 
-	void IPooled.OnInstantiate()
-	{
-		if (gameManager == null)
-		{
-			gameManager = GameManager.instance;
-		}
-	}
+    void Vanish()
+    {
+        vanishTween?.Kill();
+        vanishTween = meshRenderer.material.DOFloat(0, ALPHA, vanishTime)
+            .SetDelay(vanishDelay)
+            .OnComplete(() => gameObject.SetActive(false));
+    }
 
-	void IPooled.OnGetFromPool()
-	{
+    void IPooled.OnInstantiate(GameObjectPool pool)
+    {
+        if (gameManager == null)
+        {
+            gameManager = GameManager.instance;
+        }
 
-		gameManager.onGameOverEvent += StopMovement;
-		explosionFX?.SetActive(false);
-		meshRenderer.enabled = true;
-	}
+        impactPool = PoolManager.instance.poolImpact;
+    }
 
-	void IPooled.OnReturnToPool()
-	{
-		gameManager.onGameOverEvent -= StopMovement;
-	}
+    void IPooled.OnGetFromPool()
+    {
+        gameManager.onGameOverEvent += () => StopMovement();
+        explosionFX?.SetActive(false);
+        meshRenderer.enabled = true;
+        meshRenderer.material.SetFloat(ALPHA, 1);
+        hitbox.enabled = true;
+    }
+
+    void IPooled.OnReturnToPool()
+    {
+        gameManager.onGameOverEvent -= () => StopMovement();
+    }
 }

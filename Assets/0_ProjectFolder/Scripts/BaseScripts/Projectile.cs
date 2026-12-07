@@ -1,6 +1,7 @@
 using System;
 using System.Collections; //importar para usar corutinas
 using UnityEngine;
+using DG.Tweening;
 
 public class Projectile : MonoBehaviour, IPooled
 {
@@ -16,6 +17,9 @@ public class Projectile : MonoBehaviour, IPooled
 	private GameManager gameManager;
 
 	private GameObjectPool shockwavePool, impactPool;
+	private Tween punchTween;
+	private float punchTime = 0.25f;
+	private float punchScale = 1.15f;
 
 	void Initialize()
 	{
@@ -42,11 +46,8 @@ public class Projectile : MonoBehaviour, IPooled
 	{
 		rb.linearVelocity = Vector3.zero;
 
-		/*if (gameManager == null)
-        {
-            gameManager = GameManager.instance; 
-        }*/
-
+		ShootFX();
+		
 		this.colorType = colorType;
 		Color color = gameManager.GetColor(colorType);
 		renderer.material?.SetColor("_FresnelColor", color);
@@ -79,6 +80,13 @@ public class Projectile : MonoBehaviour, IPooled
 		gameObject.SetActive(false);
 	}
 
+	private void ShootFX()
+	{
+		Vector3 targetScale = new Vector3(punchScale, punchScale, punchScale);
+		punchTween?.Kill();
+		punchTween = transform.DOPunchScale(targetScale, punchTime).SetEase(Ease.Linear);
+	}
+
 	IEnumerator LifeTimeRoutine()
 	{
 		yield return new WaitForSeconds(LIFETIME);
@@ -86,7 +94,7 @@ public class Projectile : MonoBehaviour, IPooled
 		gameObject.SetActive(false);
 	}
 
-	void IPooled.OnInstantiate()
+	void IPooled.OnInstantiate(GameObjectPool pool)
 	{
 		Initialize();
 	}

@@ -33,7 +33,7 @@ public class MuzzleFlash : MonoBehaviour, IPooled
 		}
 	}
 
-	void IPooled.OnInstantiate()
+	void IPooled.OnInstantiate(GameObjectPool pool)
 	{
 		Initialize();
 	}
