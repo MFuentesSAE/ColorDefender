@@ -43,8 +43,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
-    - _ColorIntensity: 10
-    - _FresnelStrength: 7.5
+    - _ColorIntensity: 1
+    - _FresnelStrength: 5
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
