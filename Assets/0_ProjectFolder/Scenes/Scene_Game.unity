@@ -5296,7 +5296,7 @@ MonoBehaviour:
   textScore: {fileID: 1351984316}
   score: 0
   availableSpawnPoints: []
-  enemySpawnSecondsRange: {x: 0.3, y: 3}
+  enemySpawnSecondsRange: {x: 1, y: 3}
   spawnDecrementFactor: 4
   enemyMovementTimeRange: {x: 3, y: 5.25}
   movementDecrementTime: 0.3

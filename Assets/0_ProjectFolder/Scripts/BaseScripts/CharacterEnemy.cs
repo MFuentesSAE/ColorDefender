@@ -52,6 +52,7 @@ public class CharacterEnemy : Character, IPooled
 
     protected override void DeathBehavior()
     {
+        base.DeathBehavior();
         StopMovement(DIE);
         Vanish();
     }
