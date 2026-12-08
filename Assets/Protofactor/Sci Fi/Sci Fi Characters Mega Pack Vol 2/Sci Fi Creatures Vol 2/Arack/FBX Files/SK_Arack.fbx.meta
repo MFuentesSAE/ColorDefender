@@ -1,7 +1,15 @@
 fileFormatVersion: 2
 guid: 9edbcaf172ed4fe42a3c523ab930094d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 186888
+  packageName: SCI FI CHARACTERS MEGA PACK VOL 2
+  packageVersion: 1.321
+  assetPath: Assets/Protofactor/Sci Fi/Sci Fi Characters Mega Pack Vol 2/Sci Fi Creatures
+    Vol 2/Arack/FBX Files/SK_Arack.fbx
+  uploadId: 942968
 ModelImporter:
-  serializedVersion: 24501
+  serializedVersion: 24200
   internalIDToNameTable:
   - first:
       1: 100000
@@ -233,7 +241,6 @@ ModelImporter:
     materialName: 1
     materialSearch: 1
     materialLocation: 1
-    searchTexturesGlobally: 0
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -281,11 +288,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
-    generateMeshLods: 0
+    generateMeshLods: 1
     meshLodGenerationFlags: 0
-    maximumMeshLod: -1
-    importUVs: -1
-    importVertexColors: 1
+    maximumMeshLod: 4
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -305,7 +310,6 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
-    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
   referencedClips: []
   importAnimation: 1
   humanDescription:
@@ -336,11 +340,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 186888
-  packageName: SCI FI CHARACTERS MEGA PACK VOL 2
-  packageVersion: 1.321
-  assetPath: Assets/Protofactor/Sci Fi/Sci Fi Characters Mega Pack Vol 2/Sci Fi Creatures
-    Vol 2/Arack/FBX Files/SK_Arack.fbx
-  uploadId: 942968

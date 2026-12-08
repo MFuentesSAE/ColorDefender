@@ -1,0 +1,53 @@
+using DG.Tweening;
+using System;
+using System.Collections;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+public class LightFlicker : MonoBehaviour
+{
+	[SerializeField]
+	private Light light;
+
+	private Vector2 flickerRange = new Vector2(0.05f, 0.15f);
+	private Vector2 waitRange = new Vector2(0.5f, 1.2f);
+	private Vector2Int flickerRepeatRange = new Vector2Int(3, 5);
+
+	private Coroutine flickerRoutine;
+
+	void Start()
+	{
+		Flicker();
+	}
+
+	void Flicker()
+	{
+		if (flickerRoutine != null)
+		{
+			StopCoroutine(flickerRoutine);
+		}
+
+		flickerRoutine = StartCoroutine(FlickerRoutine());
+	}
+
+	private float GetRandomTimeInterval(Vector2 range)
+	{
+		return Random.Range(range.x, range.y);
+	}
+
+
+
+	IEnumerator FlickerRoutine(Action callback = null)
+	{
+		int flickers = Random.Range(flickerRepeatRange.x, flickerRepeatRange.y);
+		for (int i = 0; i < flickers * 2; i++)
+		{
+			light.enabled = !light.enabled;
+			yield return new WaitForSeconds(GetRandomTimeInterval(flickerRange));
+		}
+
+		yield return new WaitForSeconds(GetRandomTimeInterval(waitRange));
+		flickerRoutine = StartCoroutine(FlickerRoutine());
+	}
+
+}

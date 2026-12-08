@@ -72,6 +72,7 @@ public class CharacterPlayer : Character
     protected override void DeathBehavior()
     {
         blockInput = true;
+        base.DeathBehavior();
         gameManager?.EndGame();
     }
 }
