@@ -20,11 +20,13 @@ public class Character : MonoBehaviour
     protected const string IDLE = "Idle";
     protected const string DIE = "Die";
     protected GameManager gameManager;
+    protected CameraManager cameraManager;
 
     protected virtual void Start()
     {
         gameManager = GameManager.instance;
-        hp.onDeathEvent.AddListener(DeathBehavior);
+		cameraManager = CameraManager.instance; 
+		hp.onDeathEvent.AddListener(DeathBehavior);
     }
 
     public virtual void RotateCharacter(Vector3 point, Action endRotationCallback = null)

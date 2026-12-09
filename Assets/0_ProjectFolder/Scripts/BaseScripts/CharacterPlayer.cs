@@ -67,6 +67,7 @@ public class CharacterPlayer : Character
 
 		animator?.SetTrigger(SHOOT);
 		lastFireRate = Time.time + fireRate;
+		cameraManager?.ShakeCamera();
 	}
 
     protected override void DeathBehavior()
