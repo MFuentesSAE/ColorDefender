@@ -738,6 +738,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameObjectPool
   gameObjectToPool: {fileID: 8194327612456186153, guid: 0bed1fe3302017847892ae8926719121, type: 3}
   poolDefaultSize: 10
+--- !u!114 &229040636 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+  m_PrefabInstance: {fileID: 9166204947754571232}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -2173,6 +2184,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 854358535}
   m_Mesh: {fileID: 4300000, guid: 4bfcd1a97e17840b7aa90ded2438e482, type: 3}
+--- !u!114 &902380323 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 394274745247665541, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+  m_PrefabInstance: {fileID: 9166204947754571232}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
 --- !u!4 &908229779 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400014, guid: 7c640618751f24e19a758d31aaa0351b, type: 3}
@@ -6352,6 +6374,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: soundList.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: soundList.Array.data[1].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 4887172bd8f08344e99c09d21ac0a652, type: 3}
+    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: soundList.Array.data[2].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3edfe980de0c900448b52e223c8abc94, type: 3}
+    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: soundList.Array.data[1].audioName
+      value: Shoot2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: soundList.Array.data[2].audioName
+      value: Shoot3
+      objectReference: {fileID: 0}
     - target: {fileID: 2011840776643625422, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.113788895
@@ -6396,6 +6438,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7598434461639655475, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: voicesSoundManager
+      value: 
+      objectReference: {fileID: 902380323}
+    - target: {fileID: 7598434461639655475, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: weaponSoundManager
+      value: 
+      objectReference: {fileID: 229040636}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
