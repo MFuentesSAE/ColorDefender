@@ -6,10 +6,10 @@ public class SoundManager : MonoBehaviour
 {
     public Sound[] soundList;
 
-    public string audioToTest;
+    /*public string audioToTest;
     public Vector2 pitchRangeTest;
-    public float fadeTimeTest;
-    public KeyCode playkey, pauseKey, playPitch, fadeInKey, fadeOutKey, randomKey;
+    public float fadeTimeTest;*/
+    //public KeyCode playkey, pauseKey, playPitch, fadeInKey, fadeOutKey, randomKey;
 
     private void Start()
     {
@@ -26,7 +26,7 @@ public class SoundManager : MonoBehaviour
     }
 
     //Para debugear
-    void Update()
+    /*void Update()
     {
         if (Input.GetKeyDown(playkey))
         {
@@ -57,7 +57,7 @@ public class SoundManager : MonoBehaviour
         {
             PlayRandomSound();
         }
-    }
+    }*/
 
     private Sound FindSound(string name)
     {
