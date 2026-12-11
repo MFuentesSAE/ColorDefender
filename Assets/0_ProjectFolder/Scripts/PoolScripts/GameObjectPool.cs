@@ -1,7 +1,9 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic; //librería para usar las Listas
-using System.Linq;// Filtros de búsqueda para lista.
+using System.Linq;
+using UnityEngine.Rendering;
+using DG.Tweening;// Filtros de búsqueda para lista.
 
 public class GameObjectPool : MonoBehaviour
 {
@@ -52,9 +54,8 @@ public class GameObjectPool : MonoBehaviour
         }
 
 		IPooled pooled = GetInterface(target);
-		pooled?.OnGetFromPool();
-
 		target.SetActive(true);
+		pooled?.OnGetFromPool();
         return target;
     }
 
@@ -71,6 +72,11 @@ public class GameObjectPool : MonoBehaviour
     {
         gameObject.SetActive(true);
         callback?.Invoke();
+    }
+
+    public void ReturnObjectToPoolDelay(GameObject gameObject, float delay, Action callback = null)
+    {
+        Tween delayedReturn = DOVirtual.DelayedCall(delay, ()=> ReturnObjectToPool(gameObject, callback));
     }
 
 

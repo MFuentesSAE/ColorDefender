@@ -71,7 +71,6 @@ public class CharacterEnemy : Character, IPooled
         animator?.SetFloat(MOVE_TIME, moveTime);
         moveTween?.Kill();
         moveTween = transform.DOMove(gameManager.player.transform.position, moveTime);
-        soundManagerVoices?.PlayRandomPitch(SPAWN);
     }
 
     void OnTriggerEnter(Collider other)
@@ -113,7 +112,8 @@ public class CharacterEnemy : Character, IPooled
         meshRenderer.enabled = true;
         meshRenderer.material.SetFloat(ALPHA, 1);
         hitbox.enabled = true;
-    }
+		soundManagerVoices?.PlayRandomPitch(SPAWN);
+	}
 
     void IPooled.OnReturnToPool()
     {

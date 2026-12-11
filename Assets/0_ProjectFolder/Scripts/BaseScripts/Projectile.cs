@@ -72,6 +72,7 @@ public class Projectile : MonoBehaviour, IPooled
 			enemyKilled = enemy.Kill(colorType);
 		}
 
+
 		GameObjectPool pool = enemyKilled ? impactPool : shockwavePool;
 		pool?.GetGameObjectFromPool(other.ClosestPoint(transform.position), Quaternion.identity);
 
