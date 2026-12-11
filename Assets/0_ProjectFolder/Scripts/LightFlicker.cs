@@ -14,9 +14,12 @@ public class LightFlicker : MonoBehaviour
 	private Vector2Int flickerRepeatRange = new Vector2Int(3, 5);
 
 	private Coroutine flickerRoutine;
+	private SoundManager soundManagerAmbience;
+	private const string BUZZ = "LightBuzz";
 
 	void Start()
 	{
+		soundManagerAmbience = GameManager.instance.soundManagerAmbience;
 		Flicker();
 	}
 
@@ -43,6 +46,16 @@ public class LightFlicker : MonoBehaviour
 		for (int i = 0; i < flickers * 2; i++)
 		{
 			light.enabled = !light.enabled;
+
+			if (light.enabled)
+			{
+				soundManagerAmbience?.PlaySound(BUZZ);
+			}
+			else
+			{
+				soundManagerAmbience?.StopSound(BUZZ);
+			}
+			
 			yield return new WaitForSeconds(GetRandomTimeInterval(flickerRange));
 		}
 

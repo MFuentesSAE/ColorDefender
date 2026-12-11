@@ -11,10 +11,15 @@ public class CharacterEnemy : Character, IPooled
     private Tweener moveTween, vanishTween;
     private Vector3 attackPoint;
     private float vanishTime = 0.5f, vanishDelay = 1f;
+    private float minPitch = 1.5f, maxPitch = 1.75f;
+
+    [SerializeField] 
+    private SoundManager soundManagerAttack, soundManagerGrunt, soundManagerVoices;
 
     private const string MOVE = "Move";
     private const string MOVE_TIME = "MoveTime";
     private const string ATTACK = "Attack";
+    private const string SPAWN = "Spawn";
     private const string FRESNEL = "_FresnelColor";
     private const string ALPHA = "_Alpha";
 
@@ -41,6 +46,7 @@ public class CharacterEnemy : Character, IPooled
     public void Attack()
     {
         impactPool?.GetGameObjectFromPool(attackPoint, Quaternion.identity);
+        soundManagerAttack?.PlayRandomSound();
         gameManager.player.Kill();
     }
 
@@ -53,6 +59,7 @@ public class CharacterEnemy : Character, IPooled
     protected override void DeathBehavior()
     {
         base.DeathBehavior();
+        soundManagerGrunt?.PlayRandomSound(true, minPitch, maxPitch);
         StopMovement(DIE);
         Vanish();
     }
@@ -64,6 +71,7 @@ public class CharacterEnemy : Character, IPooled
         animator?.SetFloat(MOVE_TIME, moveTime);
         moveTween?.Kill();
         moveTween = transform.DOMove(gameManager.player.transform.position, moveTime);
+        soundManagerVoices?.PlayRandomPitch(SPAWN);
     }
 
     void OnTriggerEnter(Collider other)
@@ -93,6 +101,9 @@ public class CharacterEnemy : Character, IPooled
         }
 
         impactPool = PoolManager.instance.poolImpact;
+        soundManagerVoices.Initialize();
+        soundManagerAttack.Initialize();
+        soundManagerGrunt.Initialize();
     }
 
     void IPooled.OnGetFromPool()

@@ -37,12 +37,16 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private float enemySpawnTime, currentTime;
     private int spawnedEnemies;
+
+    [SerializeField] 
+    public SoundManager soundManagerBgm, soundManagerAmbience;
     
     public event Action onGameOverEvent;
     public static GameManager instance; 
     
     private const string MAIN_MENU = "Scene_MainMenu";
     private const string SCORE_PREFIX = "Score: ";
+    private const string GAME_THEME = "GameTheme";
     
     
     private void Awake()
@@ -61,6 +65,7 @@ public class GameManager : MonoBehaviour
         textScore.text = SCORE_PREFIX + score.ToString();
         enemyPool = PoolManager.instance.poolEnemy;
 
+        soundManagerBgm?.FadeSoundIn(GAME_THEME);
 	}
     
     private void Update()

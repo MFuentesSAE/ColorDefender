@@ -151,6 +151,8 @@ MonoBehaviour:
   shootTransform: {fileID: 7624842847433770043}
   muzzleTransform: {fileID: 9216190938701207196}
   shootForce: 5
+  weaponSoundManager: {fileID: 1220654009270544568}
+  voicesSoundManager: {fileID: 394274745247665541}
   fireRate: 0.25
 --- !u!136 &8487338765927480936
 CapsuleCollider:
@@ -296,15 +298,7 @@ MonoBehaviour:
   - audioName: Shoot0
     clip: {fileID: 8300000, guid: 25d11d887a6c3f745bc82f95c951957e, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
-    pitch: 1
-    loop: 0
-    playOnAwake: 0
-    audioSource: {fileID: 0}
-  - audioName: Shoot1
-    clip: {fileID: 8300000, guid: 93235ae2d58fc0c4495af096264b52ea, type: 3}
-    mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.7
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -312,7 +306,7 @@ MonoBehaviour:
   - audioName: Shoot2
     clip: {fileID: 8300000, guid: 4887172bd8f08344e99c09d21ac0a652, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.7
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -320,7 +314,7 @@ MonoBehaviour:
   - audioName: Shoot3
     clip: {fileID: 8300000, guid: 3edfe980de0c900448b52e223c8abc94, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.7
     pitch: 1
     loop: 0
     playOnAwake: 0

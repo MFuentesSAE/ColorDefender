@@ -19,6 +19,7 @@ public class Character : MonoBehaviour
     protected float tweenTime = 0.2f;
     protected const string IDLE = "Idle";
     protected const string DIE = "Die";
+    protected const string DEATH_SFX = "Death";
     protected GameManager gameManager;
     protected CameraManager cameraManager;
 

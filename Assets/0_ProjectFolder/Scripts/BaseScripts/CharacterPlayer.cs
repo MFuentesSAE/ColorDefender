@@ -13,7 +13,6 @@ public class CharacterPlayer : Character
     private Transform lastRotationTarget;
 
     private const string SHOOT = "Shoot";
-    private const string DEATH = "Death";
 
     [SerializeField] 
     private float fireRate = 0.25f;
@@ -68,7 +67,7 @@ public class CharacterPlayer : Character
 		//Dispar el proyectil
 		projectile?.Shoot(shootForce, projectileColor);
 
-        weaponSoundManager?.PlayRandomSound();
+        weaponSoundManager?.PlayRandomSound(true);
 		animator?.SetTrigger(SHOOT);
 		lastFireRate = Time.time + fireRate;
 		cameraManager?.ShakeCamera();
@@ -76,7 +75,7 @@ public class CharacterPlayer : Character
 
     protected override void DeathBehavior()
     {
-        voicesSoundManager?.PlaySound(DEATH);
+        voicesSoundManager?.PlaySound(DEATH_SFX);
 		blockInput = true;
         base.DeathBehavior();
         gameManager?.EndGame();

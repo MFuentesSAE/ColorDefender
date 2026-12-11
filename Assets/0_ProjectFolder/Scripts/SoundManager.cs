@@ -6,12 +6,19 @@ public class SoundManager : MonoBehaviour
 {
     public Sound[] soundList;
 
-    /*public string audioToTest;
-    public Vector2 pitchRangeTest;
-    public float fadeTimeTest;*/
-    //public KeyCode playkey, pauseKey, playPitch, fadeInKey, fadeOutKey, randomKey;
+    private bool initialized;
 
     private void Start()
+    {
+        if (initialized)
+        {
+            return;
+        }
+
+        Initialize();
+    }
+
+    public void Initialize()
     {
         for (int i = 0; i < soundList.Length; i++)
         {
@@ -23,41 +30,9 @@ public class SoundManager : MonoBehaviour
                 audioSource.Play();
             }
         }
+
+        initialized = true;
     }
-
-    //Para debugear
-    /*void Update()
-    {
-        if (Input.GetKeyDown(playkey))
-        {
-            PlaySound(audioToTest);
-        }
-
-        if (Input.GetKeyDown(pauseKey))
-        {
-            PauseSound(audioToTest);
-        }
-
-        if (Input.GetKeyDown(playPitch))
-        {
-            PlayRandomPitch(audioToTest, pitchRangeTest.x, pitchRangeTest.y);
-        }
-
-        if (Input.GetKeyDown(fadeInKey))
-        {
-            FadeSoundIn(audioToTest, fadeTimeTest);
-        }
-
-        if (Input.GetKeyDown(fadeOutKey))
-        {
-            FadeSoundOut(audioToTest, fadeTimeTest);
-        }
-
-        if (Input.GetKeyDown(randomKey))
-        {
-            PlayRandomSound();
-        }
-    }*/
 
     private Sound FindSound(string name)
     {
@@ -85,7 +60,7 @@ public class SoundManager : MonoBehaviour
         sound.audioSource.Play();
     }
 
-    public void PlayRandomPitch(string name, float minPitch = -1, float maxPitch = 1.5f)
+    public void PlayRandomPitch(string name, float minPitch = 1, float maxPitch = 1.25f)
     {
         Sound sound = FindSound(name);
 
@@ -108,6 +83,18 @@ public class SoundManager : MonoBehaviour
         }
 
         sound.audioSource.Pause();
+    }
+    
+    public void StopSound(string name)
+    {
+        Sound sound = FindSound(name);
+
+        if (sound == null)
+        {
+            return;
+        }
+
+        sound.audioSource.Stop();
     }
 
     public void FadeSoundIn(string name, float fadeTime = 0.25f)
@@ -137,7 +124,7 @@ public class SoundManager : MonoBehaviour
             .OnComplete(sound.audioSource.Stop);
     }
 
-    public void PlayRandomSound()
+    public void PlayRandomSound(bool randomPitch = false, float minPitch = 1, float maxPitch = 1.25f)
     {
         int random = Random.Range(0, soundList.Length);
         Sound sound = soundList[random];
@@ -147,6 +134,12 @@ public class SoundManager : MonoBehaviour
             return;
         }
 
+        if (randomPitch)
+        {
+            PlayRandomPitch(sound.audioName, minPitch, maxPitch);
+            return;
+        }
+        
         PlaySound(sound.audioName);
     }
 }

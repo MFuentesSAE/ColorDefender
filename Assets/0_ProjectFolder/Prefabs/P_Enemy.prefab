@@ -48,7 +48,7 @@ MonoBehaviour:
   - audioName: Attack0
     clip: {fileID: 8300000, guid: 722b8decffbf6b34abb3b0233c03500e, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.5
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -56,7 +56,7 @@ MonoBehaviour:
   - audioName: Attack1
     clip: {fileID: 8300000, guid: 5635dcb7aa531964496dcbd4ff26ac18, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.5
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -64,7 +64,7 @@ MonoBehaviour:
   - audioName: Attack2
     clip: {fileID: 8300000, guid: 657699f82dd4d9c45a04554832d02e57, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.5
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -117,15 +117,68 @@ MonoBehaviour:
   - audioName: Grunt0
     clip: {fileID: 8300000, guid: 804629271e7adde46a3e2e9aa0f53a7f, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.25
     pitch: 1
     loop: 0
     playOnAwake: 0
     audioSource: {fileID: 0}
-  - audioName: Grunt0
+  - audioName: Grunt1
     clip: {fileID: 8300000, guid: c5b19d4300a9c5f46926fd8920b95f6a, type: 3}
     mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.25
+    pitch: 1
+    loop: 0
+    playOnAwake: 0
+    audioSource: {fileID: 0}
+--- !u!1 &6281554776832262774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1393729351729467275}
+  - component: {fileID: 4127475121047397613}
+  m_Layer: 2
+  m_Name: SoundManager_Voices
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1393729351729467275
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6281554776832262774}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 763180437431333268}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4127475121047397613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6281554776832262774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  soundList:
+  - audioName: Spawn
+    clip: {fileID: 8300000, guid: bf9703c0205889a40986357d80bf0140, type: 3}
+    mixer: {fileID: -4629236295555524208, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
+    volume: 0.15
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -161,6 +214,7 @@ Transform:
   m_Children:
   - {fileID: 8300017700080257663}
   - {fileID: 5673527899435521375}
+  - {fileID: 1393729351729467275}
   m_Father: {fileID: 2752263213779269461}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8194327612456186153
@@ -219,6 +273,9 @@ MonoBehaviour:
   hitbox: {fileID: 7720464038389300342}
   colorType: 0
   explosionFX: {fileID: 4180941041220394683}
+  soundManagerAttack: {fileID: 3455705318247022431}
+  soundManagerGrunt: {fileID: 1081097972613623759}
+  soundManagerVoices: {fileID: 4127475121047397613}
 --- !u!114 &6894026665091255608
 MonoBehaviour:
   m_ObjectHideFlags: 0

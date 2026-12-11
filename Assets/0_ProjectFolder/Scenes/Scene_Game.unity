@@ -738,17 +738,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameObjectPool
   gameObjectToPool: {fileID: 8194327612456186153, guid: 0bed1fe3302017847892ae8926719121, type: 3}
   poolDefaultSize: 10
---- !u!114 &229040636 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-  m_PrefabInstance: {fileID: 9166204947754571232}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,6 +926,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400742, guid: 5aa75d848cb3e42be95b2af923989d17, type: 3}
   m_PrefabInstance: {fileID: 2015856385}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &370500004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 370500005}
+  m_Layer: 0
+  m_Name: MixedLights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &370500005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370500004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1578388625}
+  m_Father: {fileID: 1231034307}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &385792781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1998,75 +2019,6 @@ MonoBehaviour:
   onFadeOutEvent:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &710527545
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 710527546}
-  - component: {fileID: 710527547}
-  m_Layer: 0
-  m_Name: SceneSoundManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &710527546
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710527545}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &710527547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710527545}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  soundList:
-  - audioName: 1
-    clip: {fileID: 8300000, guid: bb7f0489b212b9047998c27a0603cd25, type: 3}
-    mixer: {fileID: 0}
-    volume: 0.444
-    pitch: 1.17
-    loop: 0
-    playOnAwake: 0
-    audioSource: {fileID: 0}
-  - audioName: 2
-    clip: {fileID: 8300000, guid: 4a1aaca0af2b0f244bafb99eac38e8fd, type: 3}
-    mixer: {fileID: 0}
-    volume: 0.376
-    pitch: 0.52
-    loop: 0
-    playOnAwake: 0
-    audioSource: {fileID: 0}
-  - audioName: 3
-    clip: {fileID: 8300000, guid: 70d2fd6f92413e04c8f5904cdc730716, type: 3}
-    mixer: {fileID: 0}
-    volume: 0.36
-    pitch: 0.58
-    loop: 0
-    playOnAwake: 0
-    audioSource: {fileID: 0}
 --- !u!4 &783534603 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 442834, guid: a3a28df7da6da4deea03a2a2f34a54ac, type: 3}
@@ -2184,17 +2136,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 854358535}
   m_Mesh: {fileID: 4300000, guid: 4bfcd1a97e17840b7aa90ded2438e482, type: 3}
---- !u!114 &902380323 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 394274745247665541, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-  m_PrefabInstance: {fileID: 9166204947754571232}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca47479cdaee9344699c324f257d3c1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
 --- !u!4 &908229779 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400014, guid: 7c640618751f24e19a758d31aaa0351b, type: 3}
@@ -3285,7 +3226,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1578388625}
+  - {fileID: 370500005}
   - {fileID: 440451760}
   - {fileID: 1434199036}
   - {fileID: 433496309}
@@ -3627,7 +3568,7 @@ MonoBehaviour:
   - audioName: LightBuzz
     clip: {fileID: 8300000, guid: eb4d54eb329188149945f1c91a2b9cab, type: 3}
     mixer: {fileID: 2524473220651899398, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
-    volume: 1
+    volume: 0.75
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -4110,7 +4051,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1231034307}
+  m_Father: {fileID: 370500005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1578388626
 MonoBehaviour:
@@ -4330,7 +4271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   soundList:
   - audioName: GameTheme
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 578099c74dd7f194aa161a60bd47f205, type: 3}
     mixer: {fileID: 7428529238775798419, guid: 6565d71437c0b9b42bbb93851e670c97, type: 2}
     volume: 1
     pitch: 1
@@ -5853,6 +5794,8 @@ MonoBehaviour:
   currentMovementTime: 0
   enemySpawnTime: 0
   currentTime: 0
+  soundManagerBgm: {fileID: 1671464068}
+  soundManagerAmbience: {fileID: 1417271305}
 --- !u!4 &2099292093
 Transform:
   m_ObjectHideFlags: 0
@@ -6374,26 +6317,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: soundList.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: soundList.Array.data[1].clip
-      value: 
-      objectReference: {fileID: 8300000, guid: 4887172bd8f08344e99c09d21ac0a652, type: 3}
-    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: soundList.Array.data[2].clip
-      value: 
-      objectReference: {fileID: 8300000, guid: 3edfe980de0c900448b52e223c8abc94, type: 3}
-    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: soundList.Array.data[1].audioName
-      value: Shoot2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1220654009270544568, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: soundList.Array.data[2].audioName
-      value: Shoot3
-      objectReference: {fileID: 0}
     - target: {fileID: 2011840776643625422, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.113788895
@@ -6438,14 +6361,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7598434461639655475, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: voicesSoundManager
-      value: 
-      objectReference: {fileID: 902380323}
-    - target: {fileID: 7598434461639655475, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
-      propertyPath: weaponSoundManager
-      value: 
-      objectReference: {fileID: 229040636}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6466,5 +6381,4 @@ SceneRoots:
   - {fileID: 603853419}
   - {fileID: 2129599466}
   - {fileID: 2125215861}
-  - {fileID: 710527546}
   - {fileID: 426427331}
