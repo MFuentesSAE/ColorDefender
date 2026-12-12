@@ -78,6 +78,8 @@ public class CharacterPlayer : Character
         voicesSoundManager?.PlaySound(DEATH_SFX);
 		blockInput = true;
         base.DeathBehavior();
+        timeManager?.FreezeFame(0.35f);
+        cameraManager?.TweenFOV(1);
         gameManager?.EndGame();
     }
 }

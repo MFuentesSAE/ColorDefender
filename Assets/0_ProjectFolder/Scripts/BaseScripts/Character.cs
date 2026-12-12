@@ -22,11 +22,13 @@ public class Character : MonoBehaviour
     protected const string DEATH_SFX = "Death";
     protected GameManager gameManager;
     protected CameraManager cameraManager;
+    protected TimeManager timeManager;
 
     protected virtual void Start()
     {
         gameManager = GameManager.instance;
-		cameraManager = CameraManager.instance; 
+		cameraManager = CameraManager.instance;
+        timeManager = TimeManager.instance;
 		hp.onDeathEvent.AddListener(DeathBehavior);
     }
 
