@@ -5807,6 +5807,7 @@ GameObject:
   - component: {fileID: 2099292092}
   - component: {fileID: 2099292094}
   - component: {fileID: 2099292095}
+  - component: {fileID: 2099292096}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5886,6 +5887,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1209334e7e47ba2438d0dc4c6583b554, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
+--- !u!114 &2099292096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099292091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cadcfaafeed2ac34ba4553685c300ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PostProcessManager
+  postProcessVolume: {fileID: 585308482}
+  vignette: {fileID: 0}
 --- !u!1 &2125215859
 GameObject:
   m_ObjectHideFlags: 1
