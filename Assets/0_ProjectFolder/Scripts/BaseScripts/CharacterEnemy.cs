@@ -13,6 +13,9 @@ public class CharacterEnemy : Character, IPooled, IDamagable
     private float vanishTime = 0.5f, vanishDelay = 1f;
     private float minPitch = 1.5f, maxPitch = 1.75f;
 
+    [Range(0, 1)]
+    private float shieldActivationChance = 0.5f;
+
     [SerializeField]
     private DamagablePropShield shield;
 
@@ -63,9 +66,24 @@ public class CharacterEnemy : Character, IPooled, IDamagable
 
     private void SetShield()
     {
-		shield.gameObject.SetActive(true);
-		shield.ToggleVanish(false, 0);
-		shield.SetPropColor();
+		shield.gameObject.SetActive(false);
+
+        if(gameManager == null)
+        {
+            return;
+        }
+
+        if (gameManager.OverDifficultyThreshold())
+        {
+            float rando = Random.Range(0f, 1f);
+
+            if (rando <= shieldActivationChance)
+            {
+                shield.gameObject.SetActive(true);
+                shield.ToggleVanish(false, 0);
+                shield.SetPropColor();
+            }
+        }
 	}
 
     protected override void DeathBehavior()

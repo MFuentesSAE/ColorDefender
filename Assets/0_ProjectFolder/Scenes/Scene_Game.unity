@@ -5845,6 +5845,7 @@ MonoBehaviour:
   - {fileID: 1926078089}
   textScore: {fileID: 1351984316}
   score: 0
+  scoreDifficultyThreshold: 25
   availableSpawnPoints: []
   enemySpawnSecondsRange: {x: 1, y: 3}
   spawnDecrementFactor: 4

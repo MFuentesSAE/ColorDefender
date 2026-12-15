@@ -2,6 +2,7 @@ using DG.Tweening.Core.Easing;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.Sockets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,8 +20,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] 
     private TextMeshProUGUI textScore;
     public int score;
-    
-    [SerializeField]
+
+	[SerializeField, Range(5, 100)]
+	private int scoreDifficultyThreshold = 10;
+
+	[SerializeField]
     private List<Transform> availableSpawnPoints = new List<Transform>();
     private bool canSpawn = true;
     
@@ -48,8 +52,7 @@ public class GameManager : MonoBehaviour
     private const string MAIN_MENU = "Scene_MainMenu";
     private const string SCORE_PREFIX = "Score: ";
     private const string GAME_THEME = "GameTheme";
-    
-    
+        
     private void Awake()
     {
         if (instance == null)
@@ -164,6 +167,11 @@ public class GameManager : MonoBehaviour
         canSpawn = false;
         onGameOverEvent?.Invoke();
         StartCoroutine(ReturnToMainMenu());
+    }
+
+    public bool OverDifficultyThreshold()
+    {
+        return score >= scoreDifficultyThreshold;
     }
 
     IEnumerator ReturnToMainMenu()
