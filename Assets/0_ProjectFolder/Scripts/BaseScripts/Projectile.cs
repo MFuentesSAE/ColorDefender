@@ -64,12 +64,12 @@ public class Projectile : MonoBehaviour, IPooled
 	private void OnTriggerEnter(Collider other)
 	{
 		Debug.Log("ProjectileCollidedWith: " + other.gameObject.name);
-		CharacterEnemy enemy = other.GetComponent<CharacterEnemy>();
+		IDamagable damagable = other.GetComponent<IDamagable>();
 		bool enemyKilled = false;
 
-		if (enemy != null)
+		if (damagable != null)
 		{
-			enemyKilled = enemy.Kill(colorType);
+			enemyKilled = damagable.TakeDamage(colorType);
 		}
 
 

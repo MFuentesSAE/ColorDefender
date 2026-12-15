@@ -1,10 +1,11 @@
+using DG.Tweening.Core.Easing;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using Random = UnityEngine.Random;
 using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -103,6 +104,15 @@ public class GameManager : MonoBehaviour
             currentMovementTime = Mathf.Clamp(currentMovementTime, enemyMovementTimeRange.x, enemyMovementTimeRange.y);
         }
     }
+
+    public EColorType SetRandomColorToRenderer(Renderer renderer, string property)
+    {
+		EColorType colorType = (EColorType)Random.Range(0, System.Enum.GetValues(typeof(EColorType)).Length);
+        Debug.Log("EnemyColor: " + colorType);
+		Color color = GetColor(colorType);
+		renderer.material?.SetColor(property, color);
+        return colorType;
+	}
 
     public Color GetColor(EColorType colorType)
     {
