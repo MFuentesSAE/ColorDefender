@@ -13,8 +13,10 @@ public class CharacterPlayer : Character
     private Transform lastRotationTarget;
 
     private const string SHOOT = "Shoot";
-
-    [SerializeField] 
+	private const float FREEZE_DURATION = 0.1f;
+	private const float VIGNETTE_INTENSITY = 0.5f;
+	private const int FOV_TIME = 1;
+	[SerializeField] 
     private float fireRate = 0.25f;
 
     private float lastFireRate = 0;
@@ -78,8 +80,9 @@ public class CharacterPlayer : Character
         voicesSoundManager?.PlaySound(DEATH_SFX);
 		blockInput = true;
         base.DeathBehavior();
-        timeManager?.FreezeFame(0.35f);
-        cameraManager?.TweenFOV(1);
+        timeManager?.FreezeFame(FREEZE_DURATION);
+        postProcessManager?.TweenVignette(VIGNETTE_INTENSITY);
+        cameraManager?.TweenFOV(FOV_TIME);
         gameManager?.EndGame();
     }
 }

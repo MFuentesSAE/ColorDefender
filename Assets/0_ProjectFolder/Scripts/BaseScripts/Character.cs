@@ -23,12 +23,14 @@ public class Character : MonoBehaviour
     protected GameManager gameManager;
     protected CameraManager cameraManager;
     protected TimeManager timeManager;
+    protected PostProcessManager postProcessManager;
 
     protected virtual void Start()
     {
         gameManager = GameManager.instance;
 		cameraManager = CameraManager.instance;
         timeManager = TimeManager.instance;
+		postProcessManager = PostProcessManager.instance;
 		hp.onDeathEvent.AddListener(DeathBehavior);
     }
 

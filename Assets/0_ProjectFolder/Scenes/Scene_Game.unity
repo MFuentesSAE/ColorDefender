@@ -3170,6 +3170,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2316222, guid: f1887002f23e24e58b1f34d5fd95affb, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4664,6 +4668,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2316222, guid: f1887002f23e24e58b1f34d5fd95affb, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5900,7 +5908,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostProcessManager
   postProcessVolume: {fileID: 585308482}
-  vignette: {fileID: 0}
 --- !u!1 &2125215859
 GameObject:
   m_ObjectHideFlags: 1
@@ -6433,6 +6440,18 @@ PrefabInstance:
     - target: {fileID: 2011840776643625422, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085287874002581862, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: m_ForceMeshLod
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085287874002581862, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177704563372308672, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6095761464167053947, guid: 47705e88e0f742b40a276acc58fb4293, type: 3}
       propertyPath: m_Name
