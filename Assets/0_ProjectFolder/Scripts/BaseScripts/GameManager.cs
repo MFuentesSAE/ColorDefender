@@ -45,6 +45,27 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] 
     public SoundManager soundManagerBgm, soundManagerAmbience;
+
+    public List<ShootButton> shootButtonList
+    {
+        get
+        {
+            if(_shootButtonList == null)
+            {
+				_shootButtonList = new List<ShootButton>();
+			}
+
+            return _shootButtonList;
+        }
+
+        set
+        {
+            _shootButtonList = value;
+		}
+	}
+
+    private List<ShootButton> _shootButtonList;
+
     
     public event Action onGameOverEvent;
     public static GameManager instance; 
@@ -52,8 +73,9 @@ public class GameManager : MonoBehaviour
     private const string MAIN_MENU = "Scene_MainMenu";
     private const string SCORE_PREFIX = "Score: ";
     private const string GAME_THEME = "GameTheme";
-        
-    private void Awake()
+
+
+	private void Awake()
     {
         if (instance == null)
         {
@@ -129,6 +151,16 @@ public class GameManager : MonoBehaviour
         }
         
         return Color.white;
+    }
+
+	public void SetShootButtonFeedbacks(ShootButton button)
+    {
+        for(int i = 0; i < shootButtonList.Count; i++)
+        {
+			bool toggle = shootButtonList[i] == button;
+            shootButtonList[i].ToggleButtonFeedback(toggle);
+
+		}
     }
 
     public void SpawnEnemy()

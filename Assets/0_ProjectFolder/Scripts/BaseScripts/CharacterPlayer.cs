@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CharacterPlayer : Character
@@ -8,6 +8,12 @@ public class CharacterPlayer : Character
     [SerializeField] private float shootForce = 5;
 
     [SerializeField]
+    private List<Renderer> emmisionFeedbackRenderers = new List<Renderer>();
+
+    [SerializeField]
+    private Color color;
+
+	[SerializeField]
     SoundManager weaponSoundManager, voicesSoundManager;
 
     private Transform lastRotationTarget;
@@ -16,14 +22,21 @@ public class CharacterPlayer : Character
 	private const float FREEZE_DURATION = 0.1f;
 	private const float VIGNETTE_INTENSITY = 0.5f;
 	private const int FOV_TIME = 1;
+	private const string EMMISION = "_EmissionColor";
 	[SerializeField] 
     private float fireRate = 0.25f;
 
     private float lastFireRate = 0;
     private bool rotationFlag = false;
     private bool blockInput = false;
-    
-    public void Shoot(Vector3 point, EColorType projectileColor, Transform shootPivot)
+
+	protected override void Start()
+	{
+		base.Start();
+		MaterialFeedback(EColorType.Red);
+	}
+
+	public void Shoot(Vector3 point, EColorType projectileColor, Transform shootPivot)
     {
         if (Time.time <= lastFireRate || blockInput)
         {
@@ -48,7 +61,8 @@ public class CharacterPlayer : Character
         }
 
 		ShootProjectile(projectileColor);
-    }
+
+	}
 
     private void ShootProjectile(EColorType projectileColor)
     {
@@ -73,7 +87,23 @@ public class CharacterPlayer : Character
 		animator?.SetTrigger(SHOOT);
 		lastFireRate = Time.time + fireRate;
 		cameraManager?.ShakeCamera();
+		MaterialFeedback(projectileColor);
 	}
+
+    private void MaterialFeedback(EColorType colorType)
+    {
+        if(gameManager == null)
+        {
+            return;
+        }
+
+        color = (gameManager.GetColor(colorType) * 150);
+
+        for(int i = 0; i < emmisionFeedbackRenderers.Count; i++)
+        {
+            emmisionFeedbackRenderers[i].material.SetColor(EMMISION, color);
+		}
+    }
 
     protected override void DeathBehavior()
     {
@@ -85,4 +115,5 @@ public class CharacterPlayer : Character
         cameraManager?.TweenFOV(FOV_TIME);
         gameManager?.EndGame();
     }
+
 }
