@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 4503122937012547169}
   - component: {fileID: 2634967351996755230}
   - component: {fileID: 6828975372093252020}
-  - component: {fileID: 5727227241409055352}
+  - component: {fileID: 5032329890137826042}
   m_Layer: 0
   m_Name: Point Light_001
   m_TagString: Untagged
@@ -447,7 +447,7 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &5727227241409055352
+--- !u!114 &5032329890137826042
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

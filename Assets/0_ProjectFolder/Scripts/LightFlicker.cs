@@ -1,4 +1,5 @@
 using DG.Tweening;
+using DG.Tweening.Core.Easing;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -14,12 +15,15 @@ public class LightFlicker : MonoBehaviour
 	private Vector2Int flickerRepeatRange = new Vector2Int(3, 5);
 
 	private Coroutine flickerRoutine;
+
 	private SoundManager soundManagerAmbience;
+	private GameManager gameManager;
 	private const string BUZZ = "LightBuzz";
 
 	void Start()
 	{
-		soundManagerAmbience = GameManager.instance.soundManagerAmbience;
+		gameManager = GameManager.instance;
+		soundManagerAmbience = gameManager.soundManagerAmbience;
 		Flicker();
 	}
 
@@ -37,8 +41,6 @@ public class LightFlicker : MonoBehaviour
 	{
 		return Random.Range(range.x, range.y);
 	}
-
-
 
 	IEnumerator FlickerRoutine(Action callback = null)
 	{
@@ -62,5 +64,4 @@ public class LightFlicker : MonoBehaviour
 		yield return new WaitForSeconds(GetRandomTimeInterval(waitRange));
 		flickerRoutine = StartCoroutine(FlickerRoutine());
 	}
-
 }

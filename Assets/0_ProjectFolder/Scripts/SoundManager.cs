@@ -8,7 +8,7 @@ public class SoundManager : MonoBehaviour
 
     private bool initialized;
 
-    private void Start()
+    private void Awake()
     {
         if (initialized)
         {

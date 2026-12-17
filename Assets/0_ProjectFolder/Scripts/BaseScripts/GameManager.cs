@@ -2,7 +2,6 @@ using DG.Tweening.Core.Easing;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Net.Sockets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -68,6 +67,8 @@ public class GameManager : MonoBehaviour
 
     
     public event Action onGameOverEvent;
+    //public List<IAssingSoundManager> ambienceRecievers;
+
     public static GameManager instance; 
     
     private const string MAIN_MENU = "Scene_MainMenu";
