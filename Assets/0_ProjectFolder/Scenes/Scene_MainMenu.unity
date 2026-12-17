@@ -1427,7 +1427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fader
   fadeImage: {fileID: 1561441639}
-  fadeTime: 2
+  fadeTime: 1
   onFadeOutEvent:
     m_PersistentCalls:
       m_Calls:

@@ -23,7 +23,12 @@ public class LightFlicker : MonoBehaviour
 	void Start()
 	{
 		gameManager = GameManager.instance;
-		soundManagerAmbience = gameManager.soundManagerAmbience;
+
+		if (gameManager != null)
+		{
+			soundManagerAmbience = gameManager.soundManagerAmbience;
+		}
+
 		Flicker();
 	}
 
